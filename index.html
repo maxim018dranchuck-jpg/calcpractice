@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Прикидка сметы</title>
+<meta name="description" content="Калькулятор ориентировочной стоимости видеонаблюдения и СКС по ценам из закупок. Прикидка, а не смета.">
+<meta name="theme-color" content="#0E3A8C">
+<meta property="og:title" content="Прикидка сметы">
+<meta property="og:description" content="Ориентировочная стоимость видеонаблюдения и СКС по ценам из закупок. Это прикидка, а не смета.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Предварительный расчет</p>
+    <h1>Прикидка сметы</h1>
+    <p class="lede">Оценка стоимости видеонаблюдения и структурированных кабельных сетей по ценам заключенных контрактов из ЕИС.</p>
+  </div>
+</header>
+<div class="wrap main">
+  <div class="notice" role="note">
+    <strong>Это ориентировочная стоимость.</strong> Расчет не является сметой, коммерческим предложением или офертой. Итоговая цена зависит от проекта, выбранного оборудования, состояния объекта и результатов торгов.
+  </div>
+  <noscript><p class="nojs">Для расчета нужен включенный JavaScript.</p></noscript>
+  <div class="tabs" role="tablist" aria-label="Разделы">
+    <button class="tab" role="tab" id="t-video" data-tab="video" aria-selected="true">Видеонаблюдение</button>
+    <button class="tab" role="tab" id="t-scs" data-tab="scs" aria-selected="false">СКС</button>
+  </div>
+  <div class="layout" id="layout">
+    <div class="inputs" id="inputs">
+      <fieldset id="f-video">
+        <legend>Видеонаблюдение</legend>
+        <div class="fields">
+          <div class="field"><label for="v_dome">Камеры внутренние, шт</label><input type="number" id="v_dome" min="0" max="2000" step="1" value="12" inputmode="numeric"></div>
+          <div class="field"><label for="v_out">Камеры уличные, шт</label><input type="number" id="v_out" min="0" max="2000" step="1" value="6" inputmode="numeric"></div>
+          <div class="field"><label for="v_res">Разрешение камер</label>
+            <select id="v_res"><option value="2">2 Мп</option><option value="4" selected>4 Мп</option><option value="8">8 Мп</option></select></div>
+          <div class="field"><label for="v_codec">Кодек</label>
+            <select id="v_codec"><option value="h265" selected>H.265</option><option value="h264">H.264</option></select></div>
+          <div class="field"><label for="v_mode">Режим записи</label>
+            <select id="v_mode"><option value="1" selected>Постоянная, 24/7</option><option value="0.4">По движению</option></select></div>
+          <div class="field"><label for="v_days">Глубина архива, суток</label><input type="number" id="v_days" min="1" max="365" step="1" value="30" inputmode="numeric"></div>
+          <div class="field"><label for="v_len">Кабель до камеры, м (в среднем)</label><input type="number" id="v_len" min="0" max="500" step="1" value="40" inputmode="numeric"></div>
+          <div class="field"><span class="label-spacer"></span><label class="check"><input type="checkbox" id="v_works" checked> Включить монтаж и наладку</label></div>
+        </div>
+      </fieldset>
+      <fieldset id="f-scs" hidden>
+        <legend>Структурированная кабельная сеть</legend>
+        <div class="fields">
+          <div class="field"><label for="s_wp">Рабочих мест, шт</label><input type="number" id="s_wp" min="0" max="5000" step="1" value="40" inputmode="numeric"></div>
+          <div class="field"><label for="s_ppw">Портов на рабочее место</label>
+            <select id="s_ppw"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select></div>
+          <div class="field"><label for="s_len">Длина линии, м (в среднем)</label><input type="number" id="s_len" min="1" max="100" step="1" value="35" inputmode="numeric"></div>
+          <div class="field"><label for="s_cat">Категория кабеля</label>
+            <select id="s_cat"><option value="utp">Категория 5e</option><option value="utp6" selected>Категория 6</option></select></div>
+          <div class="field"><label class="check"><input type="checkbox" id="s_active" checked> Коммутаторы доступа</label></div>
+          <div class="field"><label class="check"><input type="checkbox" id="s_works" checked> Включить монтаж и тестирование</label></div>
+        </div>
+      </fieldset>
+      <fieldset id="f-shared">
+        <legend>Условия работ</legend>
+        <div class="fields">
+          <div class="field"><label for="k_obj">Объект</label>
+            <select id="k_obj"><option value="1">Новое здание, ×1,00</option><option value="1.15" selected>Действующий, ×1,15</option><option value="1.35">Сложный, ×1,35</option></select></div>
+          <div class="field"><label for="k_reg">Регион</label>
+            <select id="k_reg"><option value="1" selected>Тюмень, ×1,00</option><option value="1.05">Тюменская область, ×1,05</option><option value="1.25">ХМАО и ЯНАО, ×1,25</option></select></div>
+        </div>
+        <p class="hint" style="margin-top:10px">Поправки применяются только к стоимости работ.</p>
+      </fieldset>
+    </div>
+    <aside class="result" aria-live="polite">
+      <h2>Ориентировочная стоимость</h2>
+      <div class="total" id="r_mid">0 ₽</div>
+      <p class="range">Диапазон: от <b id="r_low">0 ₽</b> до <b id="r_high">0 ₽</b></p>
+      <p class="caveat">Это прикидка, а не смета. Максимальная цена в закупке (НМЦК) обычно выше итога торгов.</p>
+      <p class="conf" id="r_conf"></p>
+      <dl class="tech" id="r_tech"></dl>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Позиция</th><th class="num">Кол-во</th><th class="num">Сумма</th></tr></thead>
+          <tbody id="r_rows"></tbody>
+        </table>
+      </div>
+      <div class="actions">
+        <button class="btn" id="copy" type="button">Скопировать расчет</button>
+      </div>
+      <textarea id="copybox" readonly hidden aria-label="Текст расчета"></textarea>
+    </aside>
+  </div>
+  <details class="assump">
+    <summary>Как считается</summary>
+    <ul>
+      <li>Цены за единицу - медианы по заключенным контрактам составленныx с сайта "Единой информационной системы в сфере закупок" - zakupki.gov.ru.</li>
+      <li>Поток на камеру при H.265 и постоянной записи: 2 Мп около 1,5 Мбит/с, 4 Мп около 3, 8 Мп около 6. H.264 дает ×1,7, запись по движению ×0,4.</li>
+      <li>В архив закладывается запас 20%. Полезный объем диска на 8 ТБ принят 7,2 ТБ.</li>
+      <li>Регистратор рассчитан на 32 канала и 8 дисков. PoE-коммутатор на 24 порта.</li>
+      <li>Питание камеры: 8 Вт (внутренняя) и 12 Вт (уличная), запас 20%.</li>
+      <li>Цена камеры меняется с разрешением: 2 Мп ×0,8, 4 Мп ×1,0, 8 Мп ×1,7 от базовой.</li>
+      <li>Кабель считается с запасом 10%. Для СКС на каждую линию идут розетка, два патч-корда и тестирование.</li>
+      <li>Диапазон: минус 15% и плюс 20% от расчетной суммы. Это допущение, его можно уточнить по результатам реальных торгов.</li>
+    </ul>
+  </details>
+  <p class="foot">Учебный проект. Расчеты ориентировочные и не являются сметой, коммерческим предложением или офертой. Расчет выполняется в вашем браузере.</p>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
