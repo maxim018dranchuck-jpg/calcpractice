@@ -1,4 +1,3 @@
-/* Прикидка сметы. Бело-синяя палитра, лист в духе миллиметровки. */
 
 :root {
   color-scheme: light;
@@ -19,7 +18,6 @@
   --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 }
-
 * { box-sizing: border-box; }
 body { 
   margin: 0; 
